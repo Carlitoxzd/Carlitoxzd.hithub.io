@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ebox Group</title>
+
+<style>
+/* -------------------- ESTILO GLOBAL iOS ---------------------- */
+:root {
+    --acento: #ff7b29;
+    --fondo: #f7f7f7;
+    --glass: rgba(255,255,255,0.45);
+    --borde-glass: rgba(255,255,255,0.25);
+    --blur: blur(18px);
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+}
+
+/* -------------------- NAV SUPERMODERNO ---------------------- */
+nav {
+    position: sticky;
+    top: 0;
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--borde-glass);
+    z-index: 20;
+}
+
+nav a {
+    color: #333;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    transition: 0.35s ease;
+}
+
+/* HOVER ESTILO iOS */
+nav a:hover {
+    background: rgba(255,255,255,0.8);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transform: translateY(-3px);
+}
+
+/* SECCIÓN PRINCIPAL HERO */
+.hero {
+    height: 70vh;
+    background: linear-gradient(120deg, #ff8a2a, #ff5e62);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    margin: 0;
+    animation: fadeSlide 1s ease-out forwards;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    opacity: 0;
+    animation: fade 1.5s ease forwards 0.5s;
+}
+
+/* Animación */
+@keyframes fadeSlide {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* -------------------- GALERÍA ESTILO iOS ---------------------- */
+.seccion {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.seccion h2 {
+    font-size: 2.2rem;
+    text-align: center;
+    color: #333;
+}
+
+.galeria {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.item {
+    height: 220px;
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    transition: 0.35s ease-in-out;
+    cursor: pointer;
+}
+
+/* EFECTO HOVER iOS */
+.item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    filter: brightness(1.15);
+}
+
+/* -------------------- CATEGORÍAS ESTILO iOS ---------------------- */
+.categorias {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.categoria {
+    padding: 12px 25px;
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    border-radius: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.35s ease;
+    border: 1px solid var(--borde-glass);
+}
+
+/* Cambia de color al pasar (iOS color morphing) */
+.categoria:hover {
+    background: linear-gradient(120deg, #ff8a2a, #ff5e62);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+/* -------------------- COMENTARIOS ---------------------- */
+.comentarios-container {
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid var(--borde-glass);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.comentario {
+    background: white;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Animación de aparición */
+.comentario {
+    animation: fadeSlide 0.6s ease-out;
+}
+
+/* Área de texto */
+textarea {
+    width: 100%;
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    padding: 13px;
+    font-size: 1rem;
+}
+
+/* Botón */
+button {
+    margin-top: 10px;
+    background: linear-gradient(120deg, #ff8a2a, #ff5e62);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    font-size: 1rem;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#galeria">Galería</a>
+    <a href="#categorias">Categorías</a>
+    <a href="#comentarios">Comentarios</a>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>Ebox Group</h1>
+        <p>Carteles • Fachadas • Muebles publicitarios • Diseño personalizado</p>
+    </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria" class="seccion">
+    <h2>Galería Destacada</h2>
+
+    <div class="galeria">
+        <div class="item" style="background-image:url('https://via.placeholder.com/600x400?text=Cartel+Urbano')"></div>
+        <div class="item" style="background-image:url('https://via.placeholder.com/600x400?text=Fachada')"></div>
+        <div class="item" style="background-image:url('https://via.placeholder.com/600x400?text=Muebles+Publicitarios')"></div>
+        <div class="item" style="background-image:url('https://via.placeholder.com/600x400?text=Diseño+Personalizado')"></div>
+    </div>
+</section>
+
+<!-- CATEGORÍAS -->
+<section id="categorias" class="seccion">
+    <h2>Categorías</h2>
+
+    <div class="categorias">
+        <div class="categoria">Carteles</div>
+        <div class="categoria">Fachadas</div>
+        <div class="categoria">Muebles</div>
+        <div class="categoria">Personalizados</div>
+        <div class="categoria">LED</div>
+        <div class="categoria">Viniles</div>
+    </div>
+</section>
+
+<!-- COMENTARIOS -->
+<section id="comentarios" class="seccion">
+    <h2>Comentarios de Clientes</h2>
+
+    <div class="comentarios-container">
+        <div id="listaComentarios"></div>
+
+        <textarea id="textoComentario" placeholder="Escribe tu comentario..."></textarea>
+        <button onclick="agregarComentario()">Enviar</button>
+    </div>
+</section>
+
+<script>
+function agregarComentario() {
+    const texto = document.getElementById("textoComentario").value;
+    if (!texto.trim()) return;
+
+    const nuevo = document.createElement("div");
+    nuevo.className = "comentario";
+    nuevo.textContent = texto;
+
+    document.getElementById("listaComentarios").appendChild(nuevo);
+    document.getElementById("textoComentario").value = "";
+}
+</script>
+
+</body>
+</html>
